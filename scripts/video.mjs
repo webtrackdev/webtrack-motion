@@ -2,7 +2,7 @@
 // Paso 1 del video de una tarea, en la máquina de cada dev (sin worker): lee la tarea de Avanza (si no tiene
 // nota, Claude la redacta a partir de los PRs y se crea vinculada) y muestra el encargo para Claude (el mismo
 // que usa el worker). Claude arma el clip y el tutorial narrado, y al final `pnpm publish-video <tarea>`
-// renderiza y deja el GIF y el MP4 en la nota de la tarea en Avanza.
+// renderiza y deja el GIF en la nota y el MP4 en los adjuntos de la tarea, en Avanza.
 //
 //   pnpm video WD-4541           lee la tarea de Avanza
 //   pnpm video WD-4541 --fresh   borra lo armado antes para esa tarea y empieza de cero
@@ -44,7 +44,7 @@ try {
 **Al terminar (flujo local, sin worker)**
 1. Muéstrale al usuario 2 o 3 stills del clip y del tutorial y espera su visto bueno.
 2. Corre \`pnpm publish-video ${issue.ticket}\`: renderiza el clip y el tutorial, arma el GIF, mezcla la voz,
-   comprime y deja el GIF y el MP4 en la sección Multimedia de la nota de la tarea en Avanza.
+   comprime y deja el GIF en la sección Multimedia de la nota y el MP4 en los adjuntos de la tarea, en Avanza.
    Para solo renderizar y revisar los archivos sin publicar: \`pnpm publish-video ${issue.ticket} --no-upload\`.`);
 } catch (e) {
   console.error(`✗ ${e.message}`);

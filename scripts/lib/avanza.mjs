@@ -195,16 +195,18 @@ export async function createTaskNote(ticket, { module, title, body }) {
 }
 
 // ---------- Multimedia ----------
-// El dev solo genera y deja el video en Avanza: GIF incrustado y MP4 adjunto en la sección "Multimedia" de la nota.
-// Versio, al sincronizar la tarea, toma el GIF (imagen de la nota) y el MP4 (adjunto de video cuyo nombre aparece
-// en el texto); desde ahí se publica en YouTube y se cambia el MP4 por el enlace.
+// El dev solo genera y deja el video en Avanza: el GIF incrustado en la sección "Multimedia" de la nota y el MP4
+// adjunto a la tarea (a la vista en su página; Avanza no deja incrustar videos en el texto). Versio, al sincronizar,
+// toma el GIF y, como video, solo el enlace de YouTube que se escriba en la nota (el MP4 lo publica quien administra
+// Versio y después se cambia por el enlace).
 
-/** Sube un archivo a la nota (≤ 25 MB) y devuelve lo que responde Avanza (embed para imágenes inline). */
-async function uploadToNote(noteId, file, { mime, purpose, filename = path.basename(file) }) {
-  const up = await avanzaTool('create_upload_url', { target_type: 'note', target_id: noteId, filename, mime_type: mime, purpose });
+/** Sube un archivo (≤ 25 MB) a una nota o tarea y devuelve lo que responde Avanza (embed para imágenes inline). */
+async function uploadTo(targetType, targetId, file, { mime, purpose, filename = path.basename(file) }) {
+  const target = { target_type: targetType, target_id: targetId };
+  const up = await avanzaTool('create_upload_url', { ...target, filename, mime_type: mime, purpose });
   const res = await fetch(up.upload_url, { method: 'PUT', headers: { 'Content-Type': mime }, body: fs.readFileSync(file) });
   if (!res.ok) throw new Error(`La subida de ${filename} a Avanza falló (${res.status})`);
-  return avanzaTool('complete_upload', { target_type: 'note', target_id: noteId, storage_path: up.storage_path, filename, alt: filename });
+  return avanzaTool('complete_upload', { ...target, storage_path: up.storage_path, filename, alt: filename });
 }
 
 const fmtDuration = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : null);
@@ -222,18 +224,18 @@ function withoutMediaSection(markdown) {
 }
 
 /**
- * Deja el video en la nota de la tarea: GIF incrustado y tutorial MP4 adjunto, en la sección "Multimedia" (si ya
- * había una de un video anterior, se reemplaza). El MP4 lleva fecha y hora en el nombre: así Versio no toma los
- * adjuntos de videos anteriores. Lanza si algo no se pudo subir. Devuelve { gif, mp4, note_url }.
+ * Deja el video en Avanza: GIF incrustado en la sección "Multimedia" de la nota (si ya había una de un video anterior,
+ * se reemplaza) y tutorial MP4 adjunto a la tarea, con fecha y hora en el nombre para distinguirlo de los anteriores.
+ * Lanza si algo no se pudo subir. Devuelve { gif, mp4, note_url }.
  */
 export async function saveMedia({ ticket, noteId, noteUrl, gif, mp4, durationSec }) {
   if (!noteId) throw new Error('La tarea no tiene nota donde dejar el video.');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 13);
-  const gifUp = await uploadToNote(noteId, gif, { mime: 'image/gif', purpose: 'inline', filename: `${ticket}-${stamp}.gif` });
+  const gifUp = await uploadTo('note', noteId, gif, { mime: 'image/gif', purpose: 'inline', filename: `${ticket}-${stamp}.gif` });
   const gifEmbed = gifUp.embed?.markdown;
   if (!gifEmbed) throw new Error('Avanza no devolvió la imagen del GIF para incrustarla.');
   const mp4Name = `${ticket}-tutorial-${stamp}.mp4`;
-  await uploadToNote(noteId, mp4, { mime: 'video/mp4', purpose: 'attachment', filename: mp4Name });
+  await uploadTo('issue', ticket, mp4, { mime: 'video/mp4', purpose: 'attachment', filename: mp4Name });
 
   const duration = fmtDuration(durationSec);
   const section = [
@@ -242,7 +244,8 @@ export async function saveMedia({ ticket, noteId, noteUrl, gif, mp4, durationSec
     gifEmbed,
     '',
     `- **Tutorial narrado (MP4):** 📎 ${mp4Name}${duration ? ` · ${duration}` : ''}`,
-    '- **YouTube:** pendiente (se publica desde Versio y aquí se cambia el MP4 por el enlace)',
+    `- **Dónde está el video:** en los adjuntos de la tarea ${ticket} (Avanza no permite videos dentro de las notas).`,
+    '- **YouTube:** pendiente. Para publicarlo: descarga el MP4 de los adjuntos de la tarea, súbelo al canal de YouTube y cambia esta línea por el enlace. Versio toma el video solo de ese enlace.',
     `- **Generado:** ${new Date().toISOString().slice(0, 10)} con webtrack-motion`,
   ].join('\n');
 

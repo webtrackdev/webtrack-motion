@@ -13,7 +13,7 @@ Se usa de tres formas:
 
 - **Cada dev, por tarea (lo normal):** abre Claude Code en este repo y dice *"genera el video de WD-4541"*.
   Claude lee la tarea de Avanza (`pnpm video WD-4541`), arma el clip y el tutorial narrado, te muestra
-  cómo quedaron y con `pnpm publish-video WD-4541` deja el GIF y el MP4 en la nota de la tarea en Avanza.
+  cómo quedaron y con `pnpm publish-video WD-4541` deja el GIF en la nota y el MP4 en los adjuntos de la tarea, en Avanza.
   Sin worker ni cola.
 - **Automática, desde Versio:** "Generar con Claude" en una novedad pone un trabajo en cola y el *worker*
   de este repo (`pnpm worker`) lo hace solo. Mismo resultado (comparten `scripts/lib/pipeline.mjs`).
@@ -33,7 +33,7 @@ en tu máquina, en segundo plano:
    nota (si ya había un video anterior, se reemplaza). Si no se puede, el estado queda en error con el motivo.
 
 webtrack-motion **no usa Versio ni YouTube**. Después, quien administra Versio sincroniza la tarea (Versio ya lee
-el GIF y el MP4 de la nota), publica el tutorial en YouTube y cambia el MP4 de Avanza por el enlace.
+el GIF de la nota y el MP4 de la tarea), publica el tutorial en YouTube y cambia el MP4 de Avanza por el enlace.
 
 Copia local en `out/videos/WD-4541/`.
 
@@ -44,7 +44,7 @@ claude mcp add --scope user webtrack-motion -- node ~/Documents/Webtrack/webtrac
 
 | Herramienta | Qué hace |
 |---|---|
-| `generate_video` | Arranca la generación (unos 15 min): prepara la máquina, lee la tarea de Avanza (crea la nota si falta) y deja el GIF y el MP4 en la nota. Si falta una credencial, responde `needs_credentials`. Título, texto, módulo, tipo y PRs extra son opcionales para pisar lo de Avanza. |
+| `generate_video` | Arranca la generación (unos 15 min): prepara la máquina, lee la tarea de Avanza (crea la nota si falta) y deja el GIF en la nota y el MP4 en los adjuntos de la tarea. Si falta una credencial, responde `needs_credentials`. Título, texto, módulo, tipo y PRs extra son opcionales para pisar lo de Avanza. |
 | `configure_credentials` | Guarda en `.env` las credenciales que falten y las prueba en vivo. Sin argumentos, dice cuáles hay y si funcionan. |
 | `video_status` | Fase, %, minutos que lleva y que faltan; al terminar, la nota de Avanza donde quedó el video y las rutas locales. |
 | `cancel_video` | Corta la generación (Claude, render y voz). |
@@ -187,7 +187,7 @@ que tengas en Claude Code, y las que falten las pide Claude y las guarda aquí. 
 |---|---|---|
 | `MOTION_WORKER_SECRET` | Solo para el worker: se identifica con Versio | El mismo valor del secreto `MOTION_WORKER_SECRET` en Supabase (pídelo a quien administre Versio) |
 | `ELEVENLABS_API_KEY` | Voz de los tutoriales | ElevenLabs › Profile › API keys |
-| `AVANZA_MCP_KEY` | Leer la tarea y su nota, crear la nota si falta y dejar el GIF y el MP4 en la nota | La clave del MCP de Avanza. Si ya tienes el MCP de Avanza en Claude Code, se toma de ahí |
+| `AVANZA_MCP_KEY` | Leer la tarea y su nota, crear la nota si falta y dejar el GIF en la nota y el MP4 en la tarea | La clave del MCP de Avanza. Si ya tienes el MCP de Avanza en Claude Code, se toma de ahí |
 | `GITHUB_TOKEN` | Solo si `gh` no tiene sesión: descargar Reactive y leer los PRs | GitHub › Settings › Developer settings › Personal access tokens (lectura de los repos de webtrackdev) |
 | `VERSIO_API_KEY` | Solo para `pnpm versio` (planificar una versión) | Versio › Ajustes › API keys |
 | `DEEPGRAM_API_KEY` | Opcional: voz alternativa (`provider: deepgram` en `audio.config.json`) | Deepgram |

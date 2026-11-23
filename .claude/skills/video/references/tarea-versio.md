@@ -23,7 +23,8 @@ interactiva dentro de este repo. (Desde otro repo o sin revisión paso a paso se
   (`## Módulo`, `## Para el usuario`). Si no tiene nota, Claude la redacta a partir de los PRs y se crea.
 - **PRs**: los que nombran la tarea en GitHub (`gh search prs WD-#### --owner webtrackdev`; las ramas llevan
   la clave), hasta 8.
-- **Destino**: el GIF y el MP4 quedan en la sección `## Multimedia` de la nota. No se publica en YouTube ni se
+- **Destino**: el GIF queda incrustado en la sección `## Multimedia` de la nota y el MP4 en los adjuntos de la
+  tarea (Avanza no deja incrustar videos en el texto). No se publica en YouTube ni se
   usa Versio: eso lo hace después quien administra Versio.
 
 ## Lo que ya se aprendió (no repetir errores)

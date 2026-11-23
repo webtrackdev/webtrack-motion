@@ -48,7 +48,7 @@ try {
   // La tarea que guardó `pnpm video` (con su nota de Avanza); si no está, se vuelve a leer de Avanza.
   const saved = fs.existsSync(taskFile) ? JSON.parse(fs.readFileSync(taskFile, 'utf8')) : null;
   const { issue, note } = saved?.issue && saved?.note ? saved : await prepareTask(ticket);
-  console.log(`→ Subiendo el GIF y el MP4 a la nota de Avanza (${issue.ticket})…`);
+  console.log(`→ Subiendo el GIF a la nota y el MP4 a la tarea en Avanza (${issue.ticket})…`);
   const r = await saveVideo({ issue, note, gif: files.gif, mp4: files.video });
   console.log(`✓ ${issue.ticket} en Avanza (${mins()}): ${r.note_url ?? ''}\n  GIF: ${r.gif} · MP4: ${r.mp4}`);
   if (!args.includes('--keep')) {

@@ -50,7 +50,7 @@ const TOOLS = [
   {
     name: 'generate_video',
     title: 'Generar GIF y video de un issue',
-    description: 'Arranca en segundo plano la generación del GIF (clip corto) y del tutorial narrado (MP4 con voz y música) de una tarea, en esta máquina. La tarea se lee de Avanza; si no tiene nota vinculada, Claude la redacta (módulo y texto para el usuario) a partir de los PRs y se crea. Al terminar deja el GIF (incrustado) y el tutorial MP4 (adjunto) en la sección Multimedia de la nota de la tarea en Avanza; no publica en YouTube (eso se hace después desde Versio). Tarda unos 15 min; consulta con video_status. Los PRs se buscan en GitHub por la clave de la tarea. Si ya se está generando, no lo repite.',
+    description: 'Arranca en segundo plano la generación del GIF (clip corto) y del tutorial narrado (MP4 con voz y música) de una tarea, en esta máquina. La tarea se lee de Avanza; si no tiene nota vinculada, Claude la redacta (módulo y texto para el usuario) a partir de los PRs y se crea. Al terminar deja el GIF incrustado en la sección Multimedia de la nota y el tutorial MP4 en los adjuntos de la tarea, en Avanza; no publica en YouTube (eso se hace después desde Versio). Tarda unos 15 min; consulta con video_status. Los PRs se buscan en GitHub por la clave de la tarea. Si ya se está generando, no lo repite.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -166,7 +166,7 @@ function generateVideo(a) {
     started: true,
     issue: ticket,
     pid: child.pid,
-    message: `Generando el GIF y el tutorial narrado de ${ticket} en esta máquina (la tarea se lee de Avanza). Tarda unos ${TYPICAL_MIN} min: consulta con video_status. Al terminar, el GIF y el MP4 quedan en la nota de la tarea en Avanza.`,
+    message: `Generando el GIF y el tutorial narrado de ${ticket} en esta máquina (la tarea se lee de Avanza). Tarda unos ${TYPICAL_MIN} min: consulta con video_status. Al terminar, el GIF queda en la nota y el MP4 en los adjuntos de la tarea, en Avanza.`,
   };
 }
 

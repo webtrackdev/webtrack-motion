@@ -8,7 +8,7 @@
 // 1. La tarea viene de Avanza (título, descripción y nota vinculada). Si no tiene nota, Claude la redacta a partir
 //    de sus PRs y se crea vinculada a la tarea. Los PRs se buscan en GitHub por la clave de la tarea.
 // 2. Claude arma el clip y el tutorial con el skill `video`; se renderizan, se arma el GIF, se mezcla la voz.
-// 3. El GIF (incrustado) y el tutorial MP4 (adjunto) quedan en la sección "Multimedia" de la nota de la tarea en
+// 3. El GIF queda incrustado en la sección "Multimedia" de la nota y el tutorial MP4 adjunto a la tarea, en
 //    Avanza. Si no se puede, el estado queda en "failed" con el motivo y los archivos siguen en out/videos/<tarea>/.
 //    Publicar en YouTube no es parte de este flujo: lo hace después quien administra Versio.
 //
@@ -108,7 +108,7 @@ try {
     summary: summary ? String(summary).slice(0, 2000) : null,
   });
 
-  // 4. GIF y MP4 a la nota de la tarea en Avanza.
+  // 4. GIF a la nota y MP4 a los adjuntos de la tarea, en Avanza.
   report('upload', 0);
   let saved;
   try {
@@ -119,7 +119,7 @@ try {
   save({ saved, state: 'done', phase: null, progress: 100, finished_at: new Date().toISOString() });
   // Como el worker: no queda React en jobs/ por cada video (si falla, sí se conserva para revisarlo).
   [jobDir(slug), jobDir(tutorialOf(slug))].forEach((d) => fs.rmSync(d, { recursive: true, force: true }));
-  console.log(`✓ ${status.ticket}: GIF y MP4 en la nota de Avanza ${saved.note_url ?? ''}`);
+  console.log(`✓ ${status.ticket}: GIF en la nota y MP4 en los adjuntos de la tarea, en Avanza ${saved.note_url ?? ''}`);
 } catch (e) {
   if (canceled) process.exit(130);
   const limit = LIMIT_RE.test(e.message);
