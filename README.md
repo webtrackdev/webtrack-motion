@@ -12,8 +12,9 @@ tengas todo. Lo único externo son tus sesiones (Claude Code y GitHub) y la clav
 Se usa de tres formas:
 
 - **Cada dev, por tarea (lo normal):** abre Claude Code en este repo y dice *"genera el video de WD-4541"*.
-  Claude trae el issue de Versio (`pnpm video WD-4541`), arma el clip y el tutorial narrado, te muestra
-  cómo quedaron y con `pnpm publish-video WD-4541` los sube a la novedad. Sin worker ni cola.
+  Claude lee la tarea de Avanza (`pnpm video WD-4541`), arma el clip y el tutorial narrado, te muestra
+  cómo quedaron y con `pnpm publish-video WD-4541` deja el GIF y el MP4 en la nota de la tarea en Avanza.
+  Sin worker ni cola.
 - **Automática, desde Versio:** "Generar con Claude" en una novedad pone un trabajo en cola y el *worker*
   de este repo (`pnpm worker`) lo hace solo. Mismo resultado (comparten `scripts/lib/pipeline.mjs`).
 - **A mano, de un PR o un tema:** "haz el video del PR 1790". El flujo está en el skill `video`.
@@ -22,9 +23,19 @@ Se usa de tres formas:
 
 webtrack-motion trae su propio MCP (`scripts/mcp.mjs`). Con él, desde Claude Code en **cualquier** repo
 (por ejemplo, trabajando en Reactive) basta decir *"genera el GIF y el video de WD-4541"*: el MCP lo genera
-en tu máquina, en segundo plano, y al terminar **publica el tutorial en el canal de YouTube de Versio**. Si la
-tarea está en un borrador de Versio, la novedad queda con el GIF de vista previa y el enlace de YouTube. Copia
-local en `out/videos/WD-4541/`. Con `publish: false` (o `pnpm generate WD-4541 --no-publish`) solo genera.
+en tu máquina, en segundo plano:
+
+1. **Lee la tarea de Avanza**: título, descripción y la nota vinculada (`## Módulo`, `## Para el usuario`). Si
+   la tarea no tiene nota, Claude la redacta a partir de sus PRs (código e i18n) y se crea vinculada a la tarea.
+   Los PRs se buscan en GitHub por la clave de la tarea.
+2. Claude arma el clip y el tutorial narrado; se renderizan y se mezcla la voz.
+3. **Deja el video en Avanza**: el GIF incrustado y el tutorial MP4 adjunto en la sección `## Multimedia` de la
+   nota (si ya había un video anterior, se reemplaza). Si no se puede, el estado queda en error con el motivo.
+
+webtrack-motion **no usa Versio ni YouTube**. Después, quien administra Versio sincroniza la tarea (Versio ya lee
+el GIF y el MP4 de la nota), publica el tutorial en YouTube y cambia el MP4 de Avanza por el enlace.
+
+Copia local en `out/videos/WD-4541/`.
 
 ```bash
 # Una vez, para todas tus sesiones (dentro de este repo ya lo trae .mcp.json):
@@ -33,13 +44,14 @@ claude mcp add --scope user webtrack-motion -- node ~/Documents/Webtrack/webtrac
 
 | Herramienta | Qué hace |
 |---|---|
-| `generate_video` | Arranca la generación (unos 15 min) y al final publica en YouTube. Con solo la tarea busca el issue en Versio (`VERSIO_MCP_TOKEN`); si no, pásale título, texto y PRs. |
-| `video_status` | Fase, %, minutos que lleva y que faltan; al terminar, el enlace de YouTube, si quedó en la novedad y las rutas locales. |
+| `generate_video` | Arranca la generación (unos 15 min): prepara la máquina, lee la tarea de Avanza (crea la nota si falta) y deja el GIF y el MP4 en la nota. Si falta una credencial, responde `needs_credentials`. Título, texto, módulo, tipo y PRs extra son opcionales para pisar lo de Avanza. |
+| `configure_credentials` | Guarda en `.env` las credenciales que falten y las prueba en vivo. Sin argumentos, dice cuáles hay y si funcionan. |
+| `video_status` | Fase, %, minutos que lleva y que faltan; al terminar, la nota de Avanza donde quedó el video y las rutas locales. |
 | `cancel_video` | Corta la generación (Claude, render y voz). |
 | `list_videos` | Lo generado o en curso en esta máquina. |
 
 Sigue aunque cierres la sesión de Claude (corre en un proceso aparte, `scripts/generate.mjs`). A mano:
-`pnpm generate WD-4541` (o `--issue archivo.json` sin Versio).
+`pnpm generate WD-4541` (`--issue archivo.json` para pisar título, texto, módulo o tipo).
 
 ## Video de una tarea, paso a paso
 
@@ -63,7 +75,30 @@ Tarda unos 15 minutos. Detalle y aprendizajes: `.claude/skills/video/references/
 
 ---
 
-## Inicio rápido
+## Para devs: dos pasos
+
+No hace falta instalar nada a mano ni tener el repo de Versio.
+
+```bash
+git clone https://github.com/webtrackdev/webtrack-motion.git
+claude mcp add --scope user webtrack-motion -- node "$PWD/webtrack-motion/scripts/mcp.mjs"
+```
+
+Luego, en Claude Code y desde cualquier repo, pide *"genera el video de WD-4541"*. El MCP hace el resto:
+
+- **Prepara la máquina sola** (la primera vez, unos minutos): dependencias, ffmpeg y gh (con Homebrew),
+  navegador de render, copia de Reactive en `.cache/` y el binario de Claude Code (también el de la extensión
+  de VS Code o Cursor).
+- **Toma las credenciales que ya tienes**: la de Avanza sale del MCP de Avanza que tengas configurado en Claude
+  Code. Si `gh` tiene sesión, también GitHub. No se usa Versio.
+- **Pide solo lo que falte**: Claude te dice qué credencial falta, para qué es y dónde se consigue, y la guarda
+  en `.env` (ignorado por git) con `configure_credentials`. Normalmente solo la de ElevenLabs.
+
+`pnpm doctor` hace la misma preparación y revisión desde la terminal, por si quieres verla.
+
+---
+
+## Instalación completa (worker o uso a mano)
 
 ### Mac
 
@@ -82,7 +117,7 @@ claude                        # inicia sesión y sal con /exit
 gh auth login && gh auth setup-git   # leer PRs y descargar Reactive (webtrackdev)
 
 # 4. Claves
-cp .env.example .env         # completa ELEVENLABS_API_KEY y VERSIO_MCP_TOKEN (ver "Claves")
+cp .env.example .env         # completa ELEVENLABS_API_KEY y AVANZA_MCP_KEY (ver "Claves")
 
 # 5. Descarga Reactive en .cache/, instala el navegador de render y revisa que todo esté
 pnpm doctor --fix
@@ -144,13 +179,16 @@ pnpm worker
 
 ## Claves (`.env`)
 
-El archivo `.env` no se sube a git. Copia `.env.example` y complétalo:
+El archivo `.env` no se sube a git. Con el MCP no hace falta tocarlo: la clave de Avanza se toma del MCP de Avanza
+que tengas en Claude Code, y las que falten las pide Claude y las guarda aquí. A mano: copia
+`.env.example`.
 
 | Variable | Para qué | Dónde se consigue |
 |---|---|---|
 | `MOTION_WORKER_SECRET` | Solo para el worker: se identifica con Versio | El mismo valor del secreto `MOTION_WORKER_SECRET` en Supabase (pídelo a quien administre Versio) |
 | `ELEVENLABS_API_KEY` | Voz de los tutoriales | ElevenLabs › Profile › API keys |
-| `VERSIO_MCP_TOKEN` | Leer la tarea y subir el video con tus permisos (`pnpm video` / `pnpm publish-video`) | Versio › MCP (Claude) › Nuevo token |
+| `AVANZA_MCP_KEY` | Leer la tarea y su nota, crear la nota si falta y dejar el GIF y el MP4 en la nota | La clave del MCP de Avanza. Si ya tienes el MCP de Avanza en Claude Code, se toma de ahí |
+| `GITHUB_TOKEN` | Solo si `gh` no tiene sesión: descargar Reactive y leer los PRs | GitHub › Settings › Developer settings › Personal access tokens (lectura de los repos de webtrackdev) |
 | `VERSIO_API_KEY` | Solo para `pnpm versio` (planificar una versión) | Versio › Ajustes › API keys |
 | `DEEPGRAM_API_KEY` | Opcional: voz alternativa (`provider: deepgram` en `audio.config.json`) | Deepgram |
 | `CLAUDE_MODEL` | Opcional: modelo que usa el worker | — |

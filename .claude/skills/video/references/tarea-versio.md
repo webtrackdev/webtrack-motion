@@ -19,11 +19,12 @@ interactiva dentro de este repo. (Desde otro repo o sin revisión paso a paso se
 
 ## De dónde salen los datos
 
-- **Versio** (lo normal): la novedad del borrador más reciente donde está la tarea.
-- **Avanza**, si la tarea no está en ninguna versión: título, "Para el usuario", módulo, ícono e imágenes de su
-  nota. Se genera y se publica en YouTube, pero no queda en ninguna novedad hasta importarla a un borrador.
-- **PRs**: los de Versio más los que nombran la tarea en GitHub (`gh search prs WD-#### --owner webtrackdev`;
-  las ramas llevan la clave), hasta 8. Si vino de Avanza, son los únicos.
+- **Avanza** (siempre, en el flujo de los devs): título y descripción de la tarea, y su nota vinculada
+  (`## Módulo`, `## Para el usuario`). Si no tiene nota, Claude la redacta a partir de los PRs y se crea.
+- **PRs**: los que nombran la tarea en GitHub (`gh search prs WD-#### --owner webtrackdev`; las ramas llevan
+  la clave), hasta 8.
+- **Destino**: el GIF y el MP4 quedan en la sección `## Multimedia` de la nota. No se publica en YouTube ni se
+  usa Versio: eso lo hace después quien administra Versio.
 
 ## Lo que ya se aprendió (no repetir errores)
 
@@ -45,6 +46,6 @@ interactiva dentro de este repo. (Desde otro repo o sin revisión paso a paso se
 
 ## Requisitos (los revisa `pnpm doctor`)
 
-`.env` con `ELEVENLABS_API_KEY` (voz) y `VERSIO_MCP_TOKEN` (Versio › MCP (Claude) › Nuevo token: leer la tarea
-y subir con tus permisos). `gh auth login` (PRs), `claude` con sesión, ffmpeg y el navegador de render
+`.env` con `ELEVENLABS_API_KEY` (voz), `AVANZA_MCP_KEY` (leer la tarea y su nota, crear la nota si falta y
+guardar el multimedia en Avanza). `gh auth login` (PRs), `claude` con sesión, ffmpeg y el navegador de render
 (`pnpm doctor --fix`). Si `pnpm doctor` da algo en rojo, resuélvelo antes de empezar.

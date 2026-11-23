@@ -72,7 +72,7 @@ export function brief(job, slug) {
   const tut = tutorialOf(slug);
   const prs = (p.prs ?? []).map((pr) => `${pr.repo}#${pr.number} (${pr.url})`);
   const badge = p.highlight || p.kind === 'feature' ? 'NUEVO' : p.kind === 'fix' ? 'CORRECCIÓN' : 'MEJORA';
-  return `Construye DOS videos de una novedad que pidió Versio: un clip corto (para el GIF) y un tutorial narrado (el MP4).
+  return `Construye DOS videos de una novedad de Webtrack: un clip corto (para el GIF) y un tutorial narrado (el MP4).
 Proyecto: ${ROOT} (Remotion). Plataforma: ${PLATFORM}. Respuestas y comentarios en español, código en inglés.
 
 **Novedad (tal como la verá el cliente)**
@@ -82,6 +82,12 @@ Proyecto: ${ROOT} (Remotion). Plataforma: ${PLATFORM}. Respuestas y comentarios 
 - Módulo: ${p.module ?? '(sin módulo)'} · Tipo: ${p.kind ?? 'sin tipo'} · Badge sugerido: ${badge}${p.icon ? ` · Ícono en Versio: ${p.icon}` : ''}
 - PRs: ${prs.length ? prs.join(', ') : 'ninguno (dedúcelo de la pantalla real y dilo en el reporte)'}
 ${p.image ? `- Imagen o GIF que ya trae la novedad: ${p.image}` : ''}
+${p.avanza?.task_title ? `- Tarea en Avanza: ${p.avanza.task_title}${p.avanza.url ? ` (${p.avanza.url})` : ''}` : ''}
+${p.note ? `
+**Nota de la tarea en Avanza (qué hace y por qué le interesa al usuario):** úsala como mensaje del clip y del guion
+del tutorial; los PRs dicen cómo se ve y funciona exactamente.
+${p.note.split('\n').map((l) => `> ${l}`).join('\n')}
+` : ''}
 
 **Lee primero**, en este orden: \`CLAUDE.md\`, \`.claude/skills/video/SKILL.md\` y de ahí
 \`references/calidad-diseno.md\`, \`references/fidelidad-visual.md\` y \`references/catalogo-piezas.md\`.
@@ -176,8 +182,8 @@ export async function render(slug, report) {
 export const jobDir = (slug) => path.join(ROOT, 'src/platforms', PLATFORM, 'jobs', slug);
 
 // ---------- Claude ----------
-/** Avance global 0-100 por fases: Claude 0-70, clip 70-78, GIF 78-81, tutorial 81-95, voz 95-97, subida 97-100. */
-export const RANGES = { claude: [0, 70], 'render-clip': [70, 78], gif: [78, 81], 'render-tutorial': [81, 95], mux: [95, 97], upload: [97, 100] };
+/** Avance global 0-100 por fases: entorno 0-2, nota 2-5 (solo si la tarea no tiene), Claude 5-70, clip 70-78, GIF 78-81, tutorial 81-95, voz 95-97, subida 97-100. */
+export const RANGES = { setup: [0, 2], note: [2, 5], claude: [5, 70], 'render-clip': [70, 78], gif: [78, 81], 'render-tutorial': [81, 95], mux: [95, 97], upload: [97, 100] };
 export const CLAUDE_TIMEOUT_MS = 120 * 60 * 1000;
 /** "You've hit your 5-hour limit · resets 7:50pm", "monthly spend limit": límite de uso de Claude, no un error del video. */
 export const LIMIT_RE = /hit your .*limit|usage limit|rate limit|limit reached|resets \d/i;
@@ -226,7 +232,8 @@ export function askClaude(prompt, logFile, { spawnChild = spawnPlain, kill = (c,
   const cmdArgs = ['-p', prompt, ...CLAUDE_ARGS, ...(model ? ['--model', model] : [])];
   return new Promise((resolve, reject) => {
     let child;
-    try { child = spawnChild('claude', cmdArgs); } catch (e) { return reject(e); }
+    // CLAUDE_BIN: lo fija la preparación (lib/setup.mjs) si Claude Code solo está como extensión del editor.
+    try { child = spawnChild(process.env.CLAUDE_BIN || 'claude', cmdArgs); } catch (e) { return reject(e); }
     const out = fs.createWriteStream(logFile);
     let stdout = '';
     child.stdout.on('data', (d) => { stdout += d; out.write(d); });

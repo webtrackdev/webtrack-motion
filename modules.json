@@ -1,0 +1,593 @@
+{
+  "_nota": "Catálogo de módulos de Reactive (rutas del menú) para elegir el módulo de la nota de una tarea. Copia del catálogo que usa Versio (supabase/functions/_shared/modules/reactiveModules.gen.ts), tomada el 2026-11-20. Si Reactive agrega o cambia pantallas del menú, actualízalo con esa misma lista.",
+  "modules": [
+    {
+      "id": "section:general",
+      "path": "General"
+    },
+    {
+      "id": "map",
+      "path": "General › Mapa"
+    },
+    {
+      "id": "reports",
+      "path": "General › Reportes"
+    },
+    {
+      "id": "trackingUnits",
+      "path": "General › Unidades"
+    },
+    {
+      "id": "trackingUnitsCatalog",
+      "path": "General › Unidades › Catálogo"
+    },
+    {
+      "id": "trackingUnitsMonitor",
+      "path": "General › Unidades › Monitor"
+    },
+    {
+      "id": "pointsOfInterest",
+      "path": "General › Puntos de Interés"
+    },
+    {
+      "id": "geofences",
+      "path": "General › Puntos de Interés › Geocercas"
+    },
+    {
+      "id": "geofencesListScreen",
+      "path": "General › Puntos de Interés › Geocercas › Catálogo de Geocercas"
+    },
+    {
+      "id": "geofencesAssignedListScreen",
+      "path": "General › Puntos de Interés › Geocercas › Geocercas Asignadas"
+    },
+    {
+      "id": "locations",
+      "path": "General › Puntos de Interés › Referencias"
+    },
+    {
+      "id": "locationsListScreen",
+      "path": "General › Puntos de Interés › Referencias › Catálogo de Referencias"
+    },
+    {
+      "id": "importLocationsScreen",
+      "path": "General › Puntos de Interés › Referencias › Importar Referencias"
+    },
+    {
+      "id": "customers",
+      "path": "General › Puntos de Interés › Clientes"
+    },
+    {
+      "id": "section:jobs",
+      "path": "Jobs"
+    },
+    {
+      "id": "jobsBacklog",
+      "path": "Jobs › Backlog"
+    },
+    {
+      "id": "ImportJobs",
+      "path": "Jobs › Importar Jobs"
+    },
+    {
+      "id": "jobsBoard",
+      "path": "Jobs › Tablero Jobs"
+    },
+    {
+      "id": "jobsMonitor",
+      "path": "Jobs › Monitor Jobs"
+    },
+    {
+      "id": "jobsReport",
+      "path": "Jobs › Reporte Jobs"
+    },
+    {
+      "id": "workingActivityReport",
+      "path": "Jobs › Actividad Diaria"
+    },
+    {
+      "id": "forms",
+      "path": "Jobs › Formularios"
+    },
+    {
+      "id": "listFormScreen",
+      "path": "Jobs › Formularios › Catálogo de Formularios"
+    },
+    {
+      "id": "monitorFormScreen",
+      "path": "Jobs › Formularios › Respuestas"
+    },
+    {
+      "id": "shiftListScreen",
+      "path": "Jobs › Turno"
+    },
+    {
+      "id": "bulkUserManagement",
+      "path": "Jobs › Ajustes de Usuario"
+    },
+    {
+      "id": "section:video",
+      "path": "Video"
+    },
+    {
+      "id": "videoDashboard",
+      "path": "Video › En vivo"
+    },
+    {
+      "id": "videoEventsHistory",
+      "path": "Video › Histórico de Eventos"
+    },
+    {
+      "id": "videoHistory",
+      "path": "Video › Histórico de Video"
+    },
+    {
+      "id": "section:logistics",
+      "path": "Logística"
+    },
+    {
+      "id": "ordersPool",
+      "path": "Logística › Órdenes"
+    },
+    {
+      "id": "routes",
+      "path": "Logística › Ruta Logística"
+    },
+    {
+      "id": "routesListScreen",
+      "path": "Logística › Ruta Logística › Catálogo"
+    },
+    {
+      "id": "routesMonitorScreen",
+      "path": "Logística › Ruta Logística › Monitor"
+    },
+    {
+      "id": "routesReportsGroup",
+      "path": "Logística › Ruta Logística › Reportes"
+    },
+    {
+      "id": "routesReportScreen",
+      "path": "Logística › Ruta Logística › Reportes › Rutas"
+    },
+    {
+      "id": "routesStateReportScreen",
+      "path": "Logística › Ruta Logística › Reportes › Rutas por Estado"
+    },
+    {
+      "id": "routesSecurityHistoryScreen",
+      "path": "Logística › Ruta Logística › Reportes › Historial Dashboard ETA"
+    },
+    {
+      "id": "routesAssignUnitScreen",
+      "path": "Logística › Ruta Logística › Asignar Ruta"
+    },
+    {
+      "id": "importRouteAssignmentsScreen",
+      "path": "Logística › Ruta Logística › Importar Asignaciones de Ruta"
+    },
+    {
+      "id": "routesSecurityScreen",
+      "path": "Logística › Ruta Logística › Dashboard ETA"
+    },
+    {
+      "id": "workplans",
+      "path": "Logística › Plan de Trabajo"
+    },
+    {
+      "id": "workplansListScreen",
+      "path": "Logística › Plan de Trabajo › Catálogo"
+    },
+    {
+      "id": "workplansMonitorScreen",
+      "path": "Logística › Plan de Trabajo › Monitor"
+    },
+    {
+      "id": "workplansAirportScreen",
+      "path": "Logística › Plan de Trabajo › Dashboard PT"
+    },
+    {
+      "id": "workplansReportScreen",
+      "path": "Logística › Plan de Trabajo › Reporte"
+    },
+    {
+      "id": "workplansAssignUnitScreen",
+      "path": "Logística › Plan de Trabajo › Plan Dinámico"
+    },
+    {
+      "id": "vehicleFuel",
+      "path": "Logística › Combustible"
+    },
+    {
+      "id": "vehicleFuelTickets",
+      "path": "Logística › Combustible › Boletas"
+    },
+    {
+      "id": "vehicleFueNewTicket",
+      "path": "Logística › Combustible › Boletas › Nueva Boleta"
+    },
+    {
+      "id": "vehicleFuelRecordMultipleTickets",
+      "path": "Logística › Combustible › Boletas › Registro Múltiple"
+    },
+    {
+      "id": "vehicleFuelImportTicket",
+      "path": "Logística › Combustible › Boletas › Importar Boletas"
+    },
+    {
+      "id": "vehicleFuelReports",
+      "path": "Logística › Combustible › Reportes"
+    },
+    {
+      "id": "vehicleConsolidatedReport",
+      "path": "Logística › Combustible › Reportes › Consolidado"
+    },
+    {
+      "id": "vehicleByUnitReport",
+      "path": "Logística › Combustible › Reportes › Por Unidad"
+    },
+    {
+      "id": "vehicleFuelByTicketsReport",
+      "path": "Logística › Combustible › Reportes › Por Boletas"
+    },
+    {
+      "id": "vehicleMaintenance",
+      "path": "Logística › Mantenimientos"
+    },
+    {
+      "id": "vehicleMaintenancePreventiveNotices",
+      "path": "Logística › Mantenimientos › Avisos Preventivos"
+    },
+    {
+      "id": "addWorkshopOrders",
+      "path": "Logística › Mantenimientos › Ingresar boleta"
+    },
+    {
+      "id": "vehicleMaintenanceCatalogs",
+      "path": "Logística › Mantenimientos › Catálogos"
+    },
+    {
+      "id": "vehicleMaintenanceSpareParts",
+      "path": "Logística › Mantenimientos › Catálogos › Repuesto"
+    },
+    {
+      "id": "vehicleMaintenanceWorkForce",
+      "path": "Logística › Mantenimientos › Catálogos › Manos de Obra"
+    },
+    {
+      "id": "vehicleMaintenanceCategories",
+      "path": "Logística › Mantenimientos › Catálogos › Categorías de Repuestos"
+    },
+    {
+      "id": "vehicleMaintenanceProviders",
+      "path": "Logística › Mantenimientos › Catálogos › Proveedores de Repuestos"
+    },
+    {
+      "id": "vehicleMaintenanceRanges",
+      "path": "Logística › Mantenimientos › Catálogos › Planes de Mantenimiento"
+    },
+    {
+      "id": "vehicleMaintenanceReports",
+      "path": "Logística › Mantenimientos › Reportes"
+    },
+    {
+      "id": "vehicleMaintenanceGeneralReport",
+      "path": "Logística › Mantenimientos › Reportes › Reporte General de Mantenimiento"
+    },
+    {
+      "id": "vehicleMaintenanceByCategoryReport",
+      "path": "Logística › Mantenimientos › Reportes › Por Categoría"
+    },
+    {
+      "id": "vehicleMaintenanceByUnitReport",
+      "path": "Logística › Mantenimientos › Reportes › Por Unidad"
+    },
+    {
+      "id": "vehicleMaintenanceByWorkShopReport",
+      "path": "Logística › Mantenimientos › Reportes › Por Taller"
+    },
+    {
+      "id": "vehicleMaintenanceImportTicket",
+      "path": "Logística › Mantenimientos › Importar Boletas"
+    },
+    {
+      "id": "optimizations",
+      "path": "Logística › Optimizaciones"
+    },
+    {
+      "id": "optimizationsCatalog",
+      "path": "Logística › Optimizaciones › Catálogo"
+    },
+    {
+      "id": "logisticsSettings",
+      "path": "Logística › Ajustes"
+    },
+    {
+      "id": "hubsList",
+      "path": "Logística › Ajustes › Hubs"
+    },
+    {
+      "id": "ordersIntegrationsList",
+      "path": "Logística › Ajustes › Integraciones de Órdenes"
+    },
+    {
+      "id": "section:telemetry",
+      "path": "Telemetría"
+    },
+    {
+      "id": "telemetryUnits",
+      "path": "Telemetría › Unidades"
+    },
+    {
+      "id": "temperatureTelemetry",
+      "path": "Telemetría › Temperatura"
+    },
+    {
+      "id": "fuelTelemetry",
+      "path": "Telemetría › Combustible"
+    },
+    {
+      "id": "fuelTelemetryMonitor",
+      "path": "Telemetría › Combustible › Monitor"
+    },
+    {
+      "id": "fuelTelemetryReport",
+      "path": "Telemetría › Combustible › Reporte"
+    },
+    {
+      "id": "fuelTelemetryReportByVehicles",
+      "path": "Telemetría › Combustible › Reporte › Comparativo de Vehículos"
+    },
+    {
+      "id": "fuelTelemetryReportByVehiclesWeekly",
+      "path": "Telemetría › Combustible › Reporte › Semanal de Vehículos"
+    },
+    {
+      "id": "fuelTelemetryLoadsReport",
+      "path": "Telemetría › Combustible › Reporte › Cargas"
+    },
+    {
+      "id": "telemetryOBD2",
+      "path": "Telemetría › OBD2"
+    },
+    {
+      "id": "section:administration",
+      "path": "Administración"
+    },
+    {
+      "id": "afiliations",
+      "path": "Administración › Afiliaciones"
+    },
+    {
+      "id": "operators",
+      "path": "Administración › Afiliaciones › Operadores"
+    },
+    {
+      "id": "agent",
+      "path": "Administración › Afiliaciones › Asesor"
+    },
+    {
+      "id": "organization",
+      "path": "Administración › Afiliaciones › Organización"
+    },
+    {
+      "id": "division",
+      "path": "Administración › Afiliaciones › División"
+    },
+    {
+      "id": "subdivision",
+      "path": "Administración › Afiliaciones › Subdivisión"
+    },
+    {
+      "id": "service-class",
+      "path": "Administración › Afiliaciones › Clases de servicio"
+    },
+    {
+      "id": "groups",
+      "path": "Administración › Grupos"
+    },
+    {
+      "id": "schedules",
+      "path": "Administración › Calendarización"
+    },
+    {
+      "id": "triggerListScreen",
+      "path": "Administración › Calendarización › Disparador"
+    },
+    {
+      "id": "catalogs",
+      "path": "Administración › Catálogos"
+    },
+    {
+      "id": "users",
+      "path": "Administración › Catálogos › Usuarios"
+    },
+    {
+      "id": "drivers",
+      "path": "Administración › Catálogos › Conductores"
+    },
+    {
+      "id": "people",
+      "path": "Administración › Catálogos › Personas"
+    },
+    {
+      "id": "contacts",
+      "path": "Administración › Catálogos › Contactos"
+    },
+    {
+      "id": "inventories",
+      "path": "Administración › Inventarios"
+    },
+    {
+      "id": "modules",
+      "path": "Administración › Inventarios › Módulos"
+    },
+    {
+      "id": "sims",
+      "path": "Administración › Inventarios › SIM"
+    },
+    {
+      "id": "sensors",
+      "path": "Administración › Inventarios › Sensores"
+    },
+    {
+      "id": "assets",
+      "path": "Administración › Inventarios › Activos"
+    },
+    {
+      "id": "vehicles",
+      "path": "Administración › Inventarios › Vehículos"
+    },
+    {
+      "id": "notifications",
+      "path": "Administración › Notificaciones"
+    },
+    {
+      "id": "emailNotificationScreen",
+      "path": "Administración › Notificaciones › Correo Electrónico"
+    },
+    {
+      "id": "consoleNotificationScreen",
+      "path": "Administración › Notificaciones › Consola"
+    },
+    {
+      "id": "webNotificationScreen",
+      "path": "Administración › Notificaciones › Web Service"
+    },
+    {
+      "id": "systemNotificationScreen",
+      "path": "Administración › Notificaciones › Sistema"
+    },
+    {
+      "id": "trackerNotificationScreen",
+      "path": "Administración › Notificaciones › Tracker"
+    },
+    {
+      "id": "bulkInserts",
+      "path": "Administración › Importaciones"
+    },
+    {
+      "id": "area:crm",
+      "path": "CRM"
+    },
+    {
+      "id": "service-class-orm",
+      "path": "CRM › Clases de servicio"
+    },
+    {
+      "id": "contracts-templates",
+      "path": "CRM › Plantillas"
+    },
+    {
+      "id": "contracts",
+      "path": "CRM › Contratos"
+    },
+    {
+      "id": "quotations",
+      "path": "CRM › Cotizaciones"
+    },
+    {
+      "id": "area:monitoring",
+      "path": "Central de monitoreo"
+    },
+    {
+      "id": "console",
+      "path": "Central de monitoreo › Consola"
+    },
+    {
+      "id": "consoleCatalog",
+      "path": "Central de monitoreo › Catálogo de Consolas"
+    },
+    {
+      "id": "monitoringCenterConsoleReport",
+      "path": "Central de monitoreo › Reporte"
+    },
+    {
+      "id": "whatsapp",
+      "path": "Central de monitoreo › Conversaciones"
+    },
+    {
+      "id": "area:admin",
+      "path": "Administración del partner"
+    },
+    {
+      "id": "businessPartner",
+      "path": "Administración del partner › Socio comercial"
+    },
+    {
+      "id": "platformCustomization",
+      "path": "Administración del partner › Personalización de Plataforma"
+    },
+    {
+      "id": "mapsConfiguration",
+      "path": "Administración del partner › Configuración de mapas"
+    },
+    {
+      "id": "newComponents",
+      "path": "Administración del partner › Componentes Nuevos"
+    },
+    {
+      "id": "publicReferencesMap",
+      "path": "Administración del partner › Mapa de referencias públicas"
+    },
+    {
+      "id": "teamActions",
+      "path": "Administración del partner › Acciones de Equipos"
+    },
+    {
+      "id": "permissionsAdmin",
+      "path": "Administración del partner › Administración de permisos"
+    },
+    {
+      "id": "featureFlags",
+      "path": "Administración del partner › Feature Flags"
+    },
+    {
+      "id": "area:apiKeys",
+      "path": "API keys"
+    },
+    {
+      "id": "apiKeysManagement",
+      "path": "API keys › Catálogo"
+    },
+    {
+      "id": "webiWidgetKeys",
+      "path": "API keys › Widget de Webi"
+    },
+    {
+      "id": "apiConsumption",
+      "path": "API keys › Reporte de Consumo"
+    },
+    {
+      "id": "webServiceRates",
+      "path": "API keys › Listado de web services"
+    },
+    {
+      "id": "apiBillingStatement",
+      "path": "API keys › Estado de Cuenta"
+    },
+    {
+      "id": "apiAiUsage",
+      "path": "API keys › Uso de IA"
+    },
+    {
+      "id": "area:configApp",
+      "path": "Config App"
+    },
+    {
+      "id": "configAppTasks",
+      "path": "Config App › Tasks"
+    },
+    {
+      "id": "configAppCreateTask",
+      "path": "Config App › Nueva task"
+    },
+    {
+      "id": "configAppTemplates",
+      "path": "Config App › Plantillas"
+    },
+    {
+      "id": "configAppDeviceActions",
+      "path": "Config App › Acciones de Equipos"
+    }
+  ]
+}
