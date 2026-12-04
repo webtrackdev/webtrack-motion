@@ -52,6 +52,8 @@ Tailwind escanea `jobs/` porque el `style.css` de la plataforma lo registra con 
 Cada encargo del worker lleva **dos** videos: el clip corto `<slug>` (de él sale el GIF) y el
 **tutorial narrado** `<slug>-tutorial` (el MP4 "Ver video explicativo": voz, música, pasos y resumen).
 El tutorial sigue [tutorial-narrado.md](references/tutorial-narrado.md), con modo-delivery-jobs como modelo.
+Narración, subtítulos y chips usan las palabras de la pantalla: [lexico-reactive.md](references/lexico-reactive.md)
+(`node scripts/lexico.mjs "<palabra>"` y `--guion <narracion.md>` antes de sintetizar la voz).
 
 ## Flujo rápido (un PR o una tarea)
 
@@ -104,6 +106,7 @@ y si usas subagentes: hasta 3 en vuelo, un video completo cada uno. Todo en
 | Archivo | Contenido |
 |---|---|
 | [calidad-diseno.md](references/calidad-diseno.md) | Guía de estilo y lista de verificación visual |
+| [lexico-reactive.md](references/lexico-reactive.md) | Palabras de Reactive para guiones (i18n), evitar → usar |
 | [fidelidad-visual.md](references/fidelidad-visual.md) | Cómo copiar íconos, estructura y aspecto de la app real |
 | [catalogo-piezas.md](references/catalogo-piezas.md) | Piezas del núcleo, kits por plataforma y videos modelo |
 | [lotes-de-prs.md](references/lotes-de-prs.md) | Varios PRs, subagentes, lectura de PRs ajenos |

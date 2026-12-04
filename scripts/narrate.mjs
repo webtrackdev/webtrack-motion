@@ -255,7 +255,12 @@ const cmdSynthesize = async () => {
   const inputs = wavs.flatMap((w) => ['-i', w]);
   const filters = placed.map((p, i) => `[${i}:a]adelay=${Math.round(p.at * 1000)}|${Math.round(p.at * 1000)}[a${i}]`);
   const mix = placed.map((_, i) => `[a${i}]`).join('');
-  run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${filters.join(';')};${mix}amix=inputs=${placed.length}:normalize=0[out]`, '-map', '[out]', '-c:a', 'libmp3lame', '-q:a', '2', P.narration], { quiet: true });
+  // Mezcla a WAV y codifica a MP3 aparte: con ffmpeg 8, amix directo a libmp3lame falla a veces
+  // ("inadequate AVFrame plane padding").
+  const mixWav = path.join(P.chunks, 'mix.wav');
+  run('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', `${filters.join(';')};${mix}amix=inputs=${placed.length}:normalize=0[out]`, '-map', '[out]', '-c:a', 'pcm_s16le', mixWav], { quiet: true });
+  run('ffmpeg', ['-y', '-v', 'error', '-i', mixWav, '-c:a', 'libmp3lame', '-q:a', '2', P.narration], { quiet: true });
+  fs.rmSync(mixWav, { force: true });
   fs.writeFileSync(P.srt, placed.map((p, i) => `${i + 1}\n${srtTime(p.at)} --> ${srtTime(p.at + p.dur)}\n${p.text}\n`).join('\n'));
   fs.writeFileSync(P.plan, JSON.stringify(placed, null, 2));
 

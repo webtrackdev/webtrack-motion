@@ -41,5 +41,13 @@ SHA). La copia de Reactive (`.cache/platforms/webtrack`, rama develop) puede no 
   ffmpeg (hstack/vstack, entradas explícitas, 960 de ancho) y mira la imagen. Pasa la lista
   de verificación de `calidad-diseno.md`.
 
+**No decidas por tu cuenta**
+- Todo lo que se ve o se dice sale de una fuente (novedad, PR o i18n de Reactive). Nada de pantallas, avisos,
+  pasos ni textos que la aplicación no tenga.
+- Estilo, badge y estructura: los del modelo indicado. No los cambies.
+- Si algo no cuadra o hay dos formas válidas de mostrarlo, NO elijas: deja la duda en el reporte con las
+  opciones y su fuente, y no sintetices voz.
+
 **Reporte final** (breve): slug, componente y archivo, DURATION, título y badge, qué
-muestra (3 líneas), qué se simplificó o dedujo, ruta de la hoja de contactos. Sin código.
+muestra (3 líneas), **fuentes** de lo que no es literal de la novedad, **dudas abiertas** ("ninguna" o la
+lista), ruta de la hoja de contactos. Sin código.

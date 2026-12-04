@@ -7,15 +7,20 @@
 //   pnpm publish-video WD-4541              renderiza, sube a Avanza y borra las carpetas temporales
 //   pnpm publish-video WD-4541 --no-upload  solo renderiza (archivos en out/webtrack/) para revisarlos
 //   pnpm publish-video WD-4541 --keep       sube pero conserva las carpetas de jobs/ para seguir ajustando
+//   pnpm publish-video WD-4541 --solo-gif   a Avanza solo va el GIF (el tutorial se sube a YouTube a mano)
+//   --version 5.01.01.2809                  versión de la novedad, para ordenar la carpeta central
+// Siempre copia el GIF y el MP4 a out/para-subir-novedades/v<versión>/ con un indice.csv (una carpeta para subir todo).
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, jobDir, render, slugOf, tutorialOf } from './lib/pipeline.mjs';
 import { prepareTask, requireKeys, saveVideo } from './lib/flow.mjs';
+import { seconds } from './lib/pipeline.mjs';
 
 const args = process.argv.slice(2);
-const ticket = args.find((a) => !a.startsWith('--'));
+const versionArg = args.includes('--version') ? args[args.indexOf('--version') + 1] : null;
+const ticket = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--version');
 if (!ticket) {
-  console.error('Uso: pnpm publish-video WD-#### [--no-upload] [--keep]');
+  console.error('Uso: pnpm publish-video WD-#### [--no-upload] [--keep] [--solo-gif] [--version <número>]');
   process.exit(1);
 }
 const slug = slugOf({ ticket: ticket.toUpperCase(), id: ticket });
@@ -43,14 +48,18 @@ try {
   if (upload) requireKeys();
   const files = await render(slug, consoleReport());
   console.log(`✓ Render listo (${mins()}): ${path.relative(ROOT, files.gif)} y ${path.relative(ROOT, files.video)}${files.tutorial ? '' : ' (sin tutorial: se usa el clip como MP4)'}`);
-  if (!upload) process.exit(0);
-
   // La tarea que guardó `pnpm video` (con su nota de Avanza); si no está, se vuelve a leer de Avanza.
   const saved = fs.existsSync(taskFile) ? JSON.parse(fs.readFileSync(taskFile, 'utf8')) : null;
+  const central = copyToCentral({ ticket: ticket.toUpperCase(), title: saved?.issue?.title, module: saved?.issue?.module, files });
+  console.log(`✓ Copiado a ${path.relative(ROOT, central)}`);
+  if (!upload) process.exit(0);
+
   const { issue, note } = saved?.issue && saved?.note ? saved : await prepareTask(ticket);
   console.log(`→ Subiendo el GIF a la nota y el MP4 a la tarea en Avanza (${issue.ticket})…`);
-  const r = await saveVideo({ issue, note, gif: files.gif, mp4: files.video });
-  console.log(`✓ ${issue.ticket} en Avanza (${mins()}): ${r.note_url ?? ''}\n  GIF: ${r.gif} · MP4: ${r.mp4}`);
+  const soloGif = args.includes('--solo-gif');
+  if (soloGif) console.log('  (--solo-gif: el MP4 no se sube a Avanza; está en la carpeta central para YouTube)');
+  const r = await saveVideo({ issue, note, gif: files.gif, mp4: soloGif ? null : files.video, durationSec: seconds(files.video) });
+  console.log(`✓ ${issue.ticket} en Avanza (${mins()}): ${r.note_url ?? ''}\n  GIF: ${r.gif}${r.mp4 ? ` · MP4: ${r.mp4}` : ''}`);
   if (!args.includes('--keep')) {
     [jobDir(slug), jobDir(tutorialOf(slug))].forEach((d) => fs.rmSync(d, { recursive: true, force: true }));
     console.log('  Se borraron las carpetas temporales de jobs/ (usa --keep para conservarlas).');
@@ -58,4 +67,26 @@ try {
 } catch (e) {
   console.error(`✗ ${e.message}`);
   process.exit(1);
+}
+
+/**
+ * Copia el GIF y el MP4 a una sola carpeta por versión, con nombres legibles, y actualiza su indice.csv.
+ * Desde ahí se suben los tutoriales a YouTube sin buscar entre las salidas de cada render.
+ */
+function copyToCentral({ ticket, title, module, files }) {
+  const dir = path.join(ROOT, 'out', 'para-subir-novedades', versionArg ? `v${versionArg}` : 'sin-version');
+  fs.mkdirSync(dir, { recursive: true });
+  const clean = (t) => (t ?? '').replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const base = `${ticket} - ${clean(title) || 'sin título'}`;
+  const gif = `${base}.gif`;
+  const mp4 = `${base}.mp4`;
+  fs.copyFileSync(files.gif, path.join(dir, gif));
+  fs.copyFileSync(files.video, path.join(dir, mp4));
+  const csv = path.join(dir, 'indice.csv');
+  const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const head = 'Tarea,Titulo,Modulo,GIF,MP4,DuracionSeg,YouTube';
+  const rows = fs.existsSync(csv) ? fs.readFileSync(csv, 'utf8').trim().split('\n').slice(1).filter((l) => !l.startsWith(`"${ticket}"`)) : [];
+  rows.push([ticket, title, module, gif, mp4, Math.round(seconds(files.video) ?? 0), ''].map(q).join(','));
+  fs.writeFileSync(csv, [head, ...rows.sort()].join('\n') + '\n');
+  return dir;
 }

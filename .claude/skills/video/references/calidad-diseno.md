@@ -33,6 +33,10 @@ tarjetas Antes/Ahora → ventana sale → EndCard.
   acción, `click: true` en los clics, `hideAt` un poco después del último. Las anclas son
   de layout, **sin transforms**: si la página se desplaza con `translateY` o algo crece con
   `transform`, suma ese desplazamiento a la posición del cursor (ejemplo: jobs-sin-asignar).
+- **Cursor quieto cuando no actúa**: `Cursor` ya no reparte el trayecto en todo el hueco entre dos puntos.
+  Se queda quieto, viaja en 14 a 30 frames según la distancia (`tramo` en `core/Cursor.tsx`) y llega 8 frames
+  antes del siguiente punto. No agregues puntos intermedios para "darle vida": un cursor que deriva sin motivo
+  se ve artificial. Si debe acompañar la mirada mientras se narra, pon un punto donde se mira, no un paseo.
 - **Captions** (`Caption`): 2-4 por video, frase corta (≤ 45 caracteres), sin punto, en
   imperativo o descripción ("Cambia la división y pulsa Buscar"). Uno por acción.
 - **Antes/Ahora** (`Callout`, tint `BRAND.danger` con `X`, y `BRAND.success` con `Check`):
@@ -76,6 +80,7 @@ avisos, pantalla de error) se dibujan como las dibuja la app.
 
 - [ ] Texto cortado, solapes, nada tapado por un caption o un callout.
 - [ ] El cursor cae sobre su objetivo y el clic coincide con el cambio en pantalla.
+- [ ] Sin acción, el cursor está quieto: no se arrastra despacio entre dos puntos lejanos en el tiempo.
 - [ ] La cámara no deja medio contenido fuera ni mucho espacio vacío.
 - [ ] Íconos y formas propias trazados a su fuente (fidelidad-visual.md).
 - [ ] Las palabras de la entrada y los captions se pueden leer en el tiempo que duran.

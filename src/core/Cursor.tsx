@@ -6,6 +6,20 @@ import { EASE, kf, lerp } from './anim';
 
 export type Waypoint = { f: number; x: number; y: number; click?: boolean };
 
+/**
+ * Frames en que el cursor se desplaza entre dos puntos. Dura según la distancia (14 a 30 frames, a 30 fps) y
+ * termina una pausa corta antes del siguiente punto; antes de salir, el cursor se queda quieto.
+ * Si el hueco es más corto que eso, usa el hueco completo.
+ */
+export const tramo = (fa: number, fb: number, dist: number) => {
+  const gap = fb - fa;
+  const viaje = Math.min(30, Math.max(14, 12 + dist / 40));
+  const pausa = Math.min(8, Math.max(0, gap - viaje));
+  if (gap <= viaje + pausa) return { start: fa, end: Math.max(fa + 1, fb - pausa) };
+  const end = fb - pausa;
+  return { start: end - viaje, end };
+};
+
 export const Cursor: FC<{ path: Waypoint[]; hideAt?: number; scale?: number }> = ({
   path,
   hideAt,
@@ -25,8 +39,11 @@ export const Cursor: FC<{ path: Waypoint[]; hideAt?: number; scale?: number }> =
     const i = path.findIndex((p, idx) => idx < path.length - 1 && frame >= p.f && frame < path[idx + 1].f);
     const a = path[i];
     const b = path[i + 1];
-    const t = EASE.inOut((frame - a.f) / (b.f - a.f));
     const dist = Math.hypot(b.x - a.x, b.y - a.y);
+    // Como una mano: quieto mientras no hay acción, un trazo corto y decidido, y una pausa breve sobre el destino
+    // antes del clic. Repartir el trayecto en todo el hueco entre puntos dejaba el cursor arrastrándose despacio.
+    const { start, end } = tramo(a.f, b.f, dist);
+    const t = EASE.inOut(Math.min(1, Math.max(0, (frame - start) / (end - start))));
     x = lerp(a.x, b.x, t);
     // Arco leve hacia arriba: un trazo recto se ve robotico.
     y = lerp(a.y, b.y, t) - Math.sin(Math.PI * t) * Math.min(60, dist * 0.12);

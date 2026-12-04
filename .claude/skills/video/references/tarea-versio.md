@@ -15,7 +15,25 @@ interactiva dentro de este repo. (Desde otro repo o sin revisión paso a paso se
 3. Muestra 2 o 3 stills de cada uno y **espera el visto bueno** del usuario.
 4. `pnpm publish-video WD-4541`: renderiza, arma el GIF, mezcla voz y música, comprime, sube y lo pone en la
    novedad. `--no-upload` solo renderiza (para revisar el MP4); `--keep` conserva las carpetas para ajustar.
+   `--solo-gif` deja en Avanza solo el GIF (el tutorial lo sube el usuario a YouTube) y `--version <número>` ordena
+   la copia: cada render queda también en `out/para-subir-novedades/v<versión>/` ("WD-#### - Título.gif/.mp4" +
+   `indice.csv`), la carpeta única desde donde el usuario sube los videos.
 5. Reporta: duración de cada video, caracteres del guion, URLs del GIF y del video, y qué se dedujo.
+
+## Rigor: los agentes no deciden por su cuenta
+
+Regenerar un video cuesta voz (ElevenLabs), así que nada se decide sobre la marcha:
+- El encargo de `pnpm video` ya lo exige (sección "No decidas por tu cuenta"): todo con fuente, estilo y badge
+  fijos, y si hay una duda el agente se detiene **antes de sintetizar** y la reporta.
+- Quien orquesta lee las **Fuentes** y **Dudas abiertas** de cada reporte antes de dejar sintetizar. Una duda se
+  resuelve leyendo la fuente (PR, i18n, pantalla); si sigue abierta, se le pregunta al usuario, agrupando las de
+  la tanda en una sola pregunta. "No me preguntes" vale para las confirmaciones de rutina (renderizar, publicar,
+  gastar voz), no para dudas sobre qué mostrar o decir.
+- En el resumen al usuario se listan las deducciones que hubo, con su fuente, aunque se hayan resuelto.
+- Pasa siempre los datos de Versio a `pnpm video` (`--kind fix --title "…" --text "…" --module "…"`, de
+  `get_version`): sin ellos el tipo, el badge y el título del archivo en la carpeta central salen de Avanza, que no
+  siempre coincide con la novedad.
+- Publica siempre con `--keep`: `versio-wd-4591*` es el modelo de estilo y no debe borrarse.
 
 ## De dónde salen los datos
 

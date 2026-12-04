@@ -12,6 +12,7 @@
     "doctor": "node scripts/doctor.mjs",
     "video": "node scripts/video.mjs",
     "publish-video": "node scripts/publish-video.mjs",
+    "kb-youtube": "node scripts/kb-youtube.mjs",
     "generate": "node scripts/generate.mjs",
     "mcp": "node scripts/mcp.mjs"
   },

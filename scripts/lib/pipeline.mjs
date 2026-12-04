@@ -79,7 +79,7 @@ Proyecto: ${ROOT} (Remotion). Plataforma: ${PLATFORM}. Respuestas y comentarios 
 - Tarea: ${p.ticket ?? job.ticket ?? 'sin tarea'}
 - Título: ${p.title ?? ''}
 - Texto: ${p.text || '(sin texto)'}
-- Módulo: ${p.module ?? '(sin módulo)'} · Tipo: ${p.kind ?? 'sin tipo'} · Badge sugerido: ${badge}${p.icon ? ` · Ícono en Versio: ${p.icon}` : ''}
+- Módulo: ${p.module ?? '(sin módulo)'} · Tipo: ${p.kind ?? 'sin tipo'} · Badge: ${badge}${p.icon ? ` · Ícono en Versio: ${p.icon}` : ''}
 - PRs: ${prs.length ? prs.join(', ') : 'ninguno (dedúcelo de la pantalla real y dilo en el reporte)'}
 ${p.image ? `- Imagen o GIF que ya trae la novedad: ${p.image}` : ''}
 ${p.avanza?.task_title ? `- Tarea en Avanza: ${p.avanza.task_title}${p.avanza.url ? ` (${p.avanza.url})` : ''}` : ''}
@@ -92,7 +92,9 @@ ${p.note.split('\n').map((l) => `> ${l}`).join('\n')}
 **Lee primero**, en este orden: \`CLAUDE.md\`, \`.claude/skills/video/SKILL.md\` y de ahí
 \`references/calidad-diseno.md\`, \`references/fidelidad-visual.md\` y \`references/catalogo-piezas.md\`.
 Sigue el "Flujo rápido" del skill: entiende el PR con \`scripts/pr.sh info|diff|i18n <N> <repo>\`,
-lee la pantalla real en ${REACTIVE} (solo lectura) y elige el video modelo más parecido.
+lee la pantalla real en ${REACTIVE} (solo lectura). Estilo obligatorio: el de los tutoriales de Plan de Trabajo
+(modelos \`src/platforms/${PLATFORM}/jobs/versio-wd-4591/\` y \`versio-wd-4591-tutorial/\`): fondo claro, Hook
+"<BADGE> · Módulo", PASO n, caption, Recap y EndCard. Nada de portada azul a pantalla completa.
 
 **Son DOS videos, ambos TEMPORALES** (no se guardan en el repo; se borran al subirlos):
 
@@ -121,8 +123,19 @@ Todo tu trabajo va SOLO en esas dos carpetas. Piezas de videos existentes: impó
 - El tutorial no está listo sin la voz sintetizada (\`out/${PLATFORM}/audio/${tut}/narration.mp3\`) y su \`timeline.json\`.
 - Antes de terminar, \`pnpm typecheck\` no debe dar errores en tus videos.
 
-**Reporte final** (breve): los dos slugs con su DURATION, título y badge, secciones del tutorial y caracteres
-del guion, qué se simplificó o dedujo.`;
+**No decidas por tu cuenta** (la voz cuesta dinero: una corrección después de sintetizar se paga dos veces)
+- Todo lo que se ve o se dice sale de una fuente: la novedad (Versio/Avanza), los PRs o el i18n de Reactive.
+  Nada de pantallas, avisos, pasos ni textos que la aplicación no tenga, aunque "expliquen mejor".
+- El estilo es el del modelo que se te indica: no cambies portada, colores, estructura ni piezas.
+  El badge es el de arriba (sale del tipo de la novedad), no de tu criterio.
+- Si algo no cuadra (la novedad dice una cosa y la pantalla o el i18n otra, la acción ocurre en otra pantalla,
+  no encuentras el texto real, falta el módulo, dos formas válidas de mostrarlo), NO elijas: arma el guion y las
+  pantallas hasta ahí, **no sintetices la voz** y termina con la duda en el reporte, con las opciones y su fuente.
+- Sintetiza solo cuando no quede ninguna duda abierta. Antes, \`node scripts/lexico.mjs --guion narracion.md\`.
+
+**Reporte final** (breve): los dos slugs con su DURATION, título y badge (y de qué tipo de novedad sale), secciones
+del tutorial y caracteres del guion. **Fuentes**: cada texto o dato que no venga literal de la novedad, con su
+archivo, clave del i18n o PR. **Dudas abiertas**: "ninguna" o la lista (si hay, la voz no está sintetizada).`;
 }
 
 export const outFile = (name) => path.join(ROOT, 'out', PLATFORM, name);

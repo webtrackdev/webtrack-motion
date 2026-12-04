@@ -56,10 +56,10 @@ export async function prepareTask(ticket, { overrides = {}, logFile, onPhase = (
  * Deja el GIF y el tutorial MP4 en la nota de la tarea en Avanza (lanza si no se pudo).
  * Devuelve { gif, mp4, note_url }: nombres de los archivos en Avanza y la nota.
  */
-export async function saveVideo({ issue, note, gif, mp4 }) {
-  for (const file of [gif, mp4]) {
+export async function saveVideo({ issue, note, gif, mp4, durationSec }) {
+  for (const file of [gif, mp4].filter(Boolean)) {
     const size = fs.statSync(file).size;
     if (size > MAX_BYTES) throw new Error(`${path.basename(file)} pesa ${(size / 1048576).toFixed(1)} MB y Avanza acepta hasta 25 MB`);
   }
-  return saveMedia({ ticket: issue.ticket, noteId: note.id, noteUrl: note.url, gif, mp4, durationSec: seconds(mp4) });
+  return saveMedia({ ticket: issue.ticket, noteId: note.id, noteUrl: note.url, gif, mp4, durationSec: durationSec ?? (mp4 ? seconds(mp4) : null) });
 }

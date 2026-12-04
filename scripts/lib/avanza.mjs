@@ -234,8 +234,9 @@ export async function saveMedia({ ticket, noteId, noteUrl, gif, mp4, durationSec
   const gifUp = await uploadTo('note', noteId, gif, { mime: 'image/gif', purpose: 'inline', filename: `${ticket}-${stamp}.gif` });
   const gifEmbed = gifUp.embed?.markdown;
   if (!gifEmbed) throw new Error('Avanza no devolvió la imagen del GIF para incrustarla.');
-  const mp4Name = `${ticket}-tutorial-${stamp}.mp4`;
-  await uploadTo('issue', ticket, mp4, { mime: 'video/mp4', purpose: 'attachment', filename: mp4Name });
+  // Sin mp4 (--solo-gif): solo el GIF va a Avanza; el tutorial se sube a YouTube desde la carpeta central.
+  const mp4Name = mp4 ? `${ticket}-tutorial-${stamp}.mp4` : null;
+  if (mp4) await uploadTo('issue', ticket, mp4, { mime: 'video/mp4', purpose: 'attachment', filename: mp4Name });
 
   const duration = fmtDuration(durationSec);
   const section = [
@@ -243,9 +244,13 @@ export async function saveMedia({ ticket, noteId, noteUrl, gif, mp4, durationSec
     '',
     gifEmbed,
     '',
-    `- **Tutorial narrado (MP4):** 📎 ${mp4Name}${duration ? ` · ${duration}` : ''}`,
-    `- **Dónde está el video:** en los adjuntos de la tarea ${ticket} (Avanza no permite videos dentro de las notas).`,
-    '- **YouTube:** pendiente. Para publicarlo: descarga el MP4 de los adjuntos de la tarea, súbelo al canal de YouTube y cambia esta línea por el enlace. Versio toma el video solo de ese enlace.',
+    ...(mp4
+      ? [
+          `- **Tutorial narrado (MP4):** 📎 ${mp4Name}${duration ? ` · ${duration}` : ''}`,
+          `- **Dónde está el video:** en los adjuntos de la tarea ${ticket} (Avanza no permite videos dentro de las notas).`,
+          '- **YouTube:** pendiente. Para publicarlo: descarga el MP4 de los adjuntos de la tarea, súbelo al canal de YouTube y cambia esta línea por el enlace. Versio toma el video solo de ese enlace.',
+        ]
+      : [`- **Tutorial narrado:** ${duration ? `${duration} · ` : ''}YouTube pendiente (se agrega el enlace cuando se publique).`]),
     `- **Generado:** ${new Date().toISOString().slice(0, 10)} con webtrack-motion`,
   ].join('\n');
 
