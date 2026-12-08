@@ -1,7 +1,8 @@
 // Camara: enfoca un punto del escenario con zoom e inclinacion 3D entre keyframes.
-import type { FC, ReactNode } from 'react';
+import { useContext, type FC, type ReactNode } from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { EASE, kf } from './anim';
+import { StageSize } from './overlays';
 
 export type CamKey = {
   f: number;
@@ -39,7 +40,8 @@ export const Camera: FC<{ keys: CamKey[]; children: ReactNode; perspective?: num
   perspective = 2600
 }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const config = useVideoConfig();
+  const { width, height } = useContext(StageSize) ?? config;
   const fx = track(keys, 'fx', width / 2, frame);
   const fy = track(keys, 'fy', height / 2, frame);
   const z = track(keys, 'z', 1, frame);

@@ -1,0 +1,68 @@
+{
+  "intro": 150,
+  "card": 100,
+  "xf": 8,
+  "end": 150,
+  "introLine": "Te explico las novedades de la Consola, capítulo por capítulo.",
+  "endLine": "Eso es todo: la Consola, renovada.",
+  "chapters": [
+    {
+      "title": "Configurar avisos",
+      "sub": "Por organización, grupo y geocerca",
+      "line": "Capítulo uno: configurar los avisos.",
+      "clips": [
+        { "id": "reglas", "from": 71, "len": 332, "lines": [[0.2, "En Notificaciones, Consola, abre la pestaña Por Geocerca y agrega una regla."], [7.4, "Una regla cubre todas sus unidades."]] },
+        { "id": "interruptor", "from": 81, "len": 320, "lines": [[0.2, "Si las notificaciones a consola están apagadas, el panel te avisa."], [6.4, "Habilítalas y continúa en un clic."]] }
+      ]
+    },
+    {
+      "title": "Sonidos",
+      "sub": "Por evento, de la organización y propios",
+      "line": "Capítulo dos: los sonidos.",
+      "clips": [
+        { "id": "sonidos", "from": 81, "len": 390, "lines": [[0.2, "En Editar sonido de notificaciones, elige un sonido para cada evento."], [6.6, "En Mis sonidos puedes subir el tuyo y escucharlo antes."]] }
+      ]
+    },
+    {
+      "title": "Recibir alertas",
+      "sub": "Avisos agrupados y notificaciones del sistema",
+      "line": "Capítulo tres: recibir alertas.",
+      "clips": [
+        { "id": "toasts", "from": 76, "len": 347, "lines": [[0.3, "Cada aviso trae la unidad, su ubicación y la ruta."], [5.0, "Si llegan muchas, se agrupan, y Ver todas filtra la lista."]] },
+        { "id": "navegador", "from": 76, "len": 405, "lines": [[0.2, "Activa las notificaciones del sistema desde la campana."], [7.6, "Así, aunque estés en otra pestaña, la alerta te llega."]] }
+      ]
+    },
+    {
+      "title": "Detalle de una notificación",
+      "sub": "Ruta e información de la unidad",
+      "line": "Capítulo cuatro: el detalle de una notificación.",
+      "clips": [
+        { "id": "detalle", "from": 76, "len": 367, "lines": [[0.2, "Abre una unidad con notificaciones, sin crear el caso."], [5.4, "Revisa la información de la unidad, su ruta y el mapa."]] }
+      ]
+    },
+    {
+      "title": "Licencias concurrentes",
+      "sub": "Límite y desconexión por un supervisor",
+      "line": "Capítulo cinco: licencias concurrentes.",
+      "clips": [
+        { "id": "licencias", "from": 71, "len": 310, "lines": [[0.2, "Si se llenan las licencias, ves quién está conectado."], [5.2, "Un supervisor libera una y entras."]] }
+      ]
+    },
+    {
+      "title": "Reporte de uso",
+      "sub": "Unidades activas por mes",
+      "line": "Capítulo seis: el reporte de uso.",
+      "clips": [
+        { "id": "unidades", "from": 76, "len": 325, "lines": [[0.3, "En Uso de Consola, Por unidades, ves las unidades activas de cada mes."], [7.0, "Y el detalle de cada unidad."]] }
+      ]
+    },
+    {
+      "title": "Revisión técnica",
+      "sub": "Unidades con falla de equipo",
+      "line": "Capítulo siete: revisión técnica.",
+      "clips": [
+        { "id": "revision", "from": 76, "len": 420, "lines": [[0.2, "Si una unidad tiene una posible falla, envíala a revisión técnica."], [6.4, "Elige los eventos, escribe el motivo y síguela en Revisiones técnicas."]] }
+      ]
+    }
+  ]
+}
