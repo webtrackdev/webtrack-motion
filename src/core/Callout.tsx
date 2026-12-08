@@ -1,6 +1,7 @@
 // Tarjeta flotante que "sale" de la interfaz para destacar un beneficio.
 import type { FC, ReactNode } from 'react';
 import { useCurrentFrame } from 'remotion';
+import { useHideOverlays } from './overlays';
 import { shadows, useBrand } from './theme';
 import { EASE, SPRING, kf, sp } from './anim';
 
@@ -15,11 +16,13 @@ export const Callout: FC<{
   tint?: string;
   width?: number;
 }> = ({ at, out, x, y, icon, title, body, tint, width = 430 }) => {
+  const hidden = useHideOverlays();
   const frame = useCurrentFrame();
   const brand = useBrand();
   const SHADOW = shadows(brand);
   const p = sp(frame, at, SPRING.pop);
   const q = out != null ? kf(frame, [out, out + 10], [0, 1], EASE.in) : 0;
+  if (hidden) return null;
   return (
     <div
       style={{

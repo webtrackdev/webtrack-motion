@@ -1,15 +1,17 @@
 // Subtitulo tipo "pildora" en la parte baja del cuadro.
 import type { FC } from 'react';
 import { useCurrentFrame } from 'remotion';
+import { useHideOverlays } from './overlays';
 import { hexA, useBrand } from './theme';
 import { EASE, SPRING, kf, sp } from './anim';
 
 export const Caption: FC<{ at: number; out: number; text: string; y?: number }> = ({ at, out, text, y = 958 }) => {
+  const hidden = useHideOverlays();
   const frame = useCurrentFrame();
   const brand = useBrand();
   const p = sp(frame, at, SPRING.pop);
   const q = kf(frame, [out, out + 9], [0, 1], EASE.in);
-  if (frame < at - 1 || frame > out + 10) return null;
+  if (hidden || frame < at - 1 || frame > out + 10) return null;
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', zIndex: 60 }}>
       <div

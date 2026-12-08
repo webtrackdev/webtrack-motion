@@ -25,7 +25,9 @@ export const LaunchIntro: FC<{
   beat?: number;
   /** Frames que el nombre queda en pantalla. */
   lock?: number;
-}> = ({ words = [], title, icon, badge = 'NUEVO', at = 0, beat = 13, lock: lockFrames = 42 }) => {
+  /** Escala del texto (por ejemplo 0.5 en formato vertical). */
+  textScale?: number;
+}> = ({ words = [], title, icon, badge = 'NUEVO', at = 0, beat = 13, lock: lockFrames = 42, textScale = 1 }) => {
   const brand = useBrand();
   const f = useCurrentFrame() - at;
   const total = launchIntroLength(words.length, beat, lockFrames);
@@ -80,7 +82,7 @@ export const LaunchIntro: FC<{
           <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
             <div
               style={{
-                fontSize: 230,
+                fontSize: 230 * textScale,
                 fontWeight: 800,
                 letterSpacing: '-0.05em',
                 lineHeight: 1,
@@ -142,7 +144,7 @@ export const LaunchIntro: FC<{
               </div>
               <div
                 style={{
-                  fontSize: 132,
+                  fontSize: 132 * textScale,
                   fontWeight: 800,
                   letterSpacing: '-0.045em',
                   lineHeight: 1,
