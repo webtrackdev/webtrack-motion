@@ -49,6 +49,11 @@ export function voiceFor(module) {
   return { error: `voces-kb.json: el módulo "${module}"${full ? ` (${full})` : ''} no tiene voz asignada` };
 }
 
+/** Modelo de ElevenLabs para un ID de voz (voces-kb.json → modelos) o null para usar el de audio.config.json. */
+export function modelFor(id) {
+  return load().modelos?.[id] ?? null;
+}
+
 /** Guarda el módulo de un video para que narrate.mjs elija su voz aunque lo sintetice otra persona o Claude. */
 export function rememberModule(platform, slug, module) {
   if (!module) return;

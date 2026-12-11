@@ -7,6 +7,11 @@
     "Luisa": "sSlm9eNqjTlGiLUgO8tJ"
   },
   "_voces": "Liam y Mario: hombre. Johanna = 'Mujer A' (cálida, pausada). Luisa = 'Mujer B' (grave, documental).",
+  "modelos": {
+    "c338PHkXJ2cW8fdMPhzP": "eleven_v4",
+    "sSlm9eNqjTlGiLUgO8tJ": "eleven_v4"
+  },
+  "_modelos": "Modelo de ElevenLabs por ID de voz (Johanna y Luisa suenan como en la web solo con eleven_v4; confirmado por el usuario el 2026-12-10). Sin entrada: el model_id de audio.config.json (Liam y Mario: eleven_multilingual_v2).",
   "modulos": {
     "General › Mapa": "TX3LPaxmHKxFdv7VOQHJ",
     "General › Reportes": "c338PHkXJ2cW8fdMPhzP",

@@ -25,7 +25,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { voiceFor, storedModule } from './lib/voces.mjs';
+import { voiceFor, storedModule, modelFor } from './lib/voces.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const [cmd, platform, slug, ...rest] = process.argv.slice(2);
@@ -162,6 +162,11 @@ if (provider === 'elevenlabs' && slug) {
       }
     }
   }
+  // Algunas voces solo suenan como en la web con su propio modelo (voces-kb.json → modelos; p. ej. Johanna y Luisa: eleven_v4).
+  const model = modelFor(cfg.elevenlabs.voice_id);
+  if (model && !opt.model) cfg.elevenlabs.model_id = model;
+  if (opt.model) cfg.elevenlabs.model_id = opt.model;
+  voiceSource += ` · modelo ${cfg.elevenlabs.model_id}`;
 }
 
 /** Parte un texto en trozos <= max caracteres respetando las oraciones. */

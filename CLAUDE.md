@@ -15,6 +15,7 @@ Cada módulo de Reactive narra con su propia voz de ElevenLabs, según `voces-kb
 No hay que decir qué voz usar: el encargo de cada tarea (MCP `generate_video`, `pnpm video`, worker de Versio) anota el
 módulo de la nota en `out/<plataforma>/audio/<slug>-tutorial/modulo.txt` y `narrate.mjs` elige la voz sola
 (`scripts/lib/voces.mjs`; gana la ruta del menú más específica). `narrate.mjs check` muestra la voz antes de cobrar.
+- El modelo también va por voz (`voces-kb.json` → `modelos`): Johanna y Luisa usan `eleven_v4` (con Multilingual v2 suenan distinto a la web); Liam y Mario, el de `audio.config.json`.
 - Videos fuera de una tarea (KB, etc.): `--modulo="Logística › Órdenes"` o un `modulo.txt` en la carpeta del video.
 - No pases `--voice` ni cambies `audio.config.json` para esto (`--voice` solo para un caso puntual que pida el usuario).
 - Módulo sin voz, ambiguo ("Monitor", "Combustible") o sin módulo en la nota: `synthesize` se detiene; no elijas tú,
