@@ -50,6 +50,7 @@ Regenerar un video cuesta voz (ElevenLabs), así que nada se decide sobre la mar
 - **Tiempo real**: unos 15 min por tarea (Claude ~10 min, render del tutorial ~3 min, el resto 1-2 min).
 - **Peso**: Versio acepta hasta 25 MB. El MP4 se comprime solo (crf 24→34, luego 720p); el GIF se rehace a
   720 px y 10 fps si pesa de más. Si aun así no cabe, acorta el tutorial (no rellenes).
+- **Qué voz**: la elige `narrate.mjs` sola por el módulo de la nota (`voces-kb.json`, ver "Voz por módulo" en `CLAUDE.md`). No la pidas ni la cambies; si el módulo no tiene voz, no sintetices y déjalo como duda.
 - **Voz**: guion de menos de 3.500 caracteres (nunca más de 5.000). `narrate.mjs synthesize` cachea por sección:
   repetirlo tras `voice-timeline.mjs` no cuesta. Sin `ELEVENLABS_API_KEY` el tutorial no se puede terminar.
 - **Duración del tutorial según el tipo**: funcionalidad 2-4 min, mejora 1-2 min, corrección 40-70 s.

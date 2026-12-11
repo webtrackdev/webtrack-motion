@@ -48,6 +48,9 @@ No rellenes: si la novedad es pequeña, el tutorial es corto.
    ```
 2. `node scripts/narrate.mjs check <plataforma> <slug>` (gratis) y corrige lo que avise.
 3. `node scripts/narrate.mjs synthesize <plataforma> <slug>`: genera la voz (cobra créditos, queda en caché).
+   **La voz sale sola del módulo** (`voces-kb.json`, ver "Voz por módulo" en `CLAUDE.md`): `check` dice cuál usará.
+   En una tarea el módulo ya viene anotado; en otro video pasa `--modulo="<ruta del menú>"` en check y synthesize.
+   Nunca `--voice` por tu cuenta; si `check` avisa que el módulo no tiene voz, no sintetices y repórtalo.
 4. `node scripts/voice-timeline.mjs <plataforma> <slug> --sections=0-1,2-5,6-9,...`: con la duración real de
    cada frase escribe `timeline.json` (frames de cada frase y sección) y reescribe `narracion.md`.
 5. `node scripts/narrate.mjs synthesize <plataforma> <slug>` otra vez (sin costo: usa la caché) para colocar la voz en esas ventanas.

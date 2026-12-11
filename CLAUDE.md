@@ -9,6 +9,17 @@ Si piden el video de una tarea o issue ("genera el video de WD-4541"): corre `pn
 encargo que imprime; al final `pnpm publish-video WD-4541`. Detalle, aprendizajes y requisitos en
 `.claude/skills/video/references/tarea-versio.md`. Antes de la primera vez en una máquina: `pnpm doctor`.
 
+## Voz por módulo (automática)
+
+Cada módulo de Reactive narra con su propia voz de ElevenLabs, según `voces-kb.json`: cada módulo apunta al **ID** de la voz (no al nombre); `voces` solo traduce el ID a Liam, Mario, Johanna o Luisa.
+No hay que decir qué voz usar: el encargo de cada tarea (MCP `generate_video`, `pnpm video`, worker de Versio) anota el
+módulo de la nota en `out/<plataforma>/audio/<slug>-tutorial/modulo.txt` y `narrate.mjs` elige la voz sola
+(`scripts/lib/voces.mjs`; gana la ruta del menú más específica). `narrate.mjs check` muestra la voz antes de cobrar.
+- Videos fuera de una tarea (KB, etc.): `--modulo="Logística › Órdenes"` o un `modulo.txt` en la carpeta del video.
+- No pases `--voice` ni cambies `audio.config.json` para esto (`--voice` solo para un caso puntual que pida el usuario).
+- Módulo sin voz, ambiguo ("Monitor", "Combustible") o sin módulo en la nota: `synthesize` se detiene; no elijas tú,
+  repórtalo. Una sección nueva del menú se agrega a `voces-kb.json` (lo decide el usuario) antes de sintetizar.
+
 ## Reglas
 
 - **Nunca escribir en el repo de una plataforma** (por ejemplo la copia de Reactive en `.cache/platforms/webtrack`, que descarga `pnpm doctor`). Solo se lee: código, i18n, CSS, assets.

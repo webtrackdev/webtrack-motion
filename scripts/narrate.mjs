@@ -18,12 +18,14 @@
 // --mock genera tonos en lugar de voz (para probar tiempos y mezcla sin gastar créditos).
 // La voz se guarda en caché por texto+ajustes: repetir synthesize no vuelve a cobrar.
 // Servicio de voz: audio.config.json -> provider ("elevenlabs" | "deepgram"), o --provider=... Con Deepgram se puede
-// elegir la voz con --voice=aura-2-sirio-es. Claves: ELEVENLABS_API_KEY / DEEPGRAM_API_KEY, del entorno o de ./.env
+// elegir la voz con --voice=aura-2-sirio-es. Con ElevenLabs la voz sale sola del módulo del video (voces-kb.json; ver
+// scripts/lib/voces.mjs): --modulo="Logística › Órdenes" o modulo.txt en la carpeta del video; --voice=<id> la pisa. Claves: ELEVENLABS_API_KEY / DEEPGRAM_API_KEY, del entorno o de ./.env
 // (--env=<ruta> para usar otro archivo).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { voiceFor, storedModule } from './lib/voces.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const [cmd, platform, slug, ...rest] = process.argv.slice(2);
@@ -141,6 +143,26 @@ const report = (placed, videoDur) => {
 
 // ---------- servicios de voz ----------
 const provider = opt.provider ?? cfg.provider ?? 'elevenlabs';
+// Voz de ElevenLabs: --voice=<id> manda; si no, la del MÓDULO del video según voces-kb.json (--modulo=… o modulo.txt,
+// que el encargo de cada tarea deja solo); sin módulo, la de audio.config.json. Un módulo sin voz asignada detiene la síntesis.
+let voiceSource = 'audio.config.json (el video no tiene módulo: --modulo="<ruta del menú>" o modulo.txt)';
+let voiceError = null;
+if (provider === 'elevenlabs' && slug) {
+  if (opt.voice) {
+    cfg.elevenlabs.voice_id = opt.voice;
+    voiceSource = '--voice';
+  } else {
+    const mod = opt.modulo ?? storedModule(videoDir(), platform, slug);
+    if (mod) {
+      const v = voiceFor(mod);
+      if (v.error) voiceError = v.error;
+      else {
+        cfg.elevenlabs.voice_id = v.id;
+        voiceSource = `${v.name} (${v.id}), por el módulo "${mod}" (voces-kb.json: ${v.matched})`;
+      }
+    }
+  }
+}
 
 /** Parte un texto en trozos <= max caracteres respetando las oraciones. */
 const splitText = (text, max) => {
@@ -220,6 +242,7 @@ const cmdCheck = () => {
   const video = path.join(root, 'out', platform, `${slug}.mp4`);
   report(placed, fs.existsSync(video) ? duration(video) : null);
   console.log(`\nCosto estimado de la voz (${provider}): US$ ${((chars / 1000) * V.per1k()).toFixed(2)} (solo si se sintetiza; check no cobra).`);
+  if (provider === 'elevenlabs') console.log(voiceError ? `⚠ Voz: ${voiceError}. synthesize no correrá hasta resolverlo.` : `Voz: ${voiceSource}.`);
 };
 
 const cmdSynthesize = async () => {
@@ -227,9 +250,10 @@ const cmdSynthesize = async () => {
   const P = paths();
   fs.mkdirSync(P.chunks, { recursive: true });
   const mock = flags.has('--mock');
+  if (!mock && voiceError) die(`${voiceError}. Asigna la voz en voces-kb.json o pasa --voice=<id>.`);
   const key = mock ? null : loadKey(V.envKey);
   if (!mock && !key) die(`falta ${V.envKey} (entorno o ./.env). Para probar sin voz usa --mock`);
-  console.log(mock ? 'MODO MOCK: tonos en lugar de voz (sin servicio, sin costo).' : `Voz ${V.label()}`);
+  console.log(mock ? 'MODO MOCK: tonos en lugar de voz (sin servicio, sin costo).' : `Voz ${V.label()} — ${voiceSource}`);
 
   let billed = 0;
   let cached = 0;

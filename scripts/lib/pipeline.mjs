@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { rememberModule, voiceFor } from './voces.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'versio.config.json'), 'utf8'));
@@ -72,6 +73,9 @@ export function brief(job, slug) {
   const tut = tutorialOf(slug);
   const prs = (p.prs ?? []).map((pr) => `${pr.repo}#${pr.number} (${pr.url})`);
   const badge = p.highlight || p.kind === 'feature' ? 'NUEVO' : p.kind === 'fix' ? 'CORRECCIÓN' : 'MEJORA';
+  // La voz del tutorial sale del módulo (voces-kb.json): se deja anotado para que narrate.mjs la elija sola.
+  rememberModule(PLATFORM, tut, p.module);
+  const voz = p.module ? voiceFor(p.module) : { error: 'la tarea no tiene módulo' };
   return `Construye DOS videos de una novedad de Webtrack: un clip corto (para el GIF) y un tutorial narrado (el MP4).
 Proyecto: ${ROOT} (Remotion). Plataforma: ${PLATFORM}. Respuestas y comentarios en español, código en inglés.
 
@@ -109,6 +113,7 @@ lee la pantalla real en ${REACTIVE} (solo lectura). Estilo obligatorio: el de lo
    Empieza con \`node scripts/new-video.mjs ${PLATFORM} ${tut} --name ${pascalOf(tut)} --job …\` y reemplaza el contenido.
    Voz: \`narracion.md\` → \`node scripts/narrate.mjs check\` → \`synthesize\` → \`node scripts/voice-timeline.mjs … --sections=…\`
    → \`synthesize\` otra vez (caché, sin costo). Menos de 3.500 caracteres de guion (nunca más de 5.000).
+   **Voz:** ${voz.error ? `SIN VOZ ASIGNADA (${voz.error}). No sintetices: déjalo como duda abierta en el reporte.` : `${voz.name} (ID ${voz.id}), la del módulo (voces-kb.json → ${voz.matched}). narrate.mjs la usa sola: NO pases --voice ni cambies audio.config.json; \`narrate.mjs check\` la muestra antes de cobrar.`}
    Reutiliza las pantallas del clip: impórtalas con \`../${slug}/…\`.
 
 Cada uno queda en \`src/platforms/${PLATFORM}/jobs/<slug>/\` con su propio \`index.tsx\` y sin registrarse en \`Root.tsx\`.
